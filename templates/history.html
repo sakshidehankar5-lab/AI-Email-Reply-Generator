@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reply History - AI Email Reply Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📜 Reply History</h1>
+            <p class="subtitle">Your previously generated email replies</p>
+        </header>
+
+        <div class="footer-links" style="margin-bottom: 20px;">
+            <a href="/" class="link">← Back to Generator</a>
+        </div>
+
+        {% if replies %}
+            {% for reply in replies %}
+            <div class="card history-item">
+                <div class="history-header">
+                    <span class="badge">{{ reply.tone }}</span>
+                    <span class="badge">{{ reply.length }}</span>
+                    <span class="timestamp">{{ reply.created_at }}</span>
+                </div>
+
+                <div class="history-section">
+                    <h3>Original Email:</h3>
+                    <div class="email-content">{{ reply.original_email }}</div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Generated Reply:</h3>
+                    <div class="email-content reply-content">{{ reply.generated_reply }}</div>
+                </div>
+
+                <button class="btn btn-secondary copy-history-btn" data-reply="{{ reply.generated_reply }}">
+                    📋 Copy Reply
+                </button>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p class="empty-state">No replies generated yet. <a href="/">Generate your first reply!</a></p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Copy functionality for history items
+        document.querySelectorAll('.copy-history-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const reply = this.getAttribute('data-reply');
+                navigator.clipboard.writeText(reply).then(() => {
+                    showNotification('Reply copied to clipboard!', 'success');
+                }).catch(err => {
+                    showNotification('Failed to copy reply', 'error');
+                });
+            });
+        });
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

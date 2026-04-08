@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Reply Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>✉️ AI Email Reply Generator</h1>
+                    <p class="subtitle">Generate professional email replies instantly with AI</p>
+                </div>
+                <button id="darkModeToggle" class="dark-mode-btn" title="Toggle Dark Mode">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+        <div class="card">
+            <div class="form-group">
+                <label for="emailInput">Email to Reply To</label>
+                <textarea 
+                    id="emailInput" 
+                    placeholder="Paste the email you received here..."
+                    rows="8"
+                ></textarea>
+            </div>
+
+            <div class="options-row">
+                <div class="form-group">
+                    <label for="languageSelect">Language</label>
+                    <select id="languageSelect">
+                        <option value="English">English</option>
+                        <option value="Hindi">हिंदी (Hindi)</option>
+                        <option value="Marathi">मराठी (Marathi)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="toneSelect">Tone</label>
+                    <select id="toneSelect">
+                        <option value="Professional">Professional</option>
+                        <option value="Friendly">Friendly</option>
+                        <option value="Formal">Formal</option>
+                        <option value="Apologetic">Apologetic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lengthSelect">Length</label>
+                    <select id="lengthSelect">
+                        <option value="Short">Short</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Long">Long</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="countSelect">Number of Replies</label>
+                    <select id="countSelect">
+                        <option value="10">10 Replies</option>
+                        <option value="25">25 Replies</option>
+                        <option value="50" selected>50 Replies</option>
+                        <option value="100">100 Replies</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="btn btn-primary">
+                Generate Reply
+            </button>
+        </div>
+
+        <div id="loadingIndicator" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Generating your reply...</p>
+        </div>
+
+        <div id="replySection" class="replies-container" style="display: none;">
+            <h2 class="replies-title">✨ AI Generated Replies</h2>
+            <p class="replies-subtitle">Choose the reply that fits best</p>
+            
+            <div id="repliesGrid" class="replies-grid">
+                <!-- Replies will be inserted here by JavaScript -->
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="/history" class="link">📜 View History</a>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
